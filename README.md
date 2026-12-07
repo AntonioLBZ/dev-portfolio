@@ -63,7 +63,7 @@ All content lives in JSON and is read only through the getters in `lib/content.t
 ```
 dev-portfolio/
 ├── app/                    # Next.js routes (App Router)
-│   ├── layout.tsx          # Root layout (fonts, smooth scroll, header, footer)
+│   ├── layout.tsx          # Root layout (fonts, water, disc navigation, smooth scroll, footer)
 │   ├── page.tsx            # Home
 │   ├── projects/[slug]/    # Project detail
 │   ├── not-found.tsx       # 404
@@ -71,10 +71,10 @@ dev-portfolio/
 │   └── globals.scss        # Entry point for global styles
 │
 ├── components/
-│   ├── layout/             # Header, footer, back-to-top
-│   ├── motion/             # GSAP/Lenis wrappers (Reveal, SplitHeading, SmoothScroll, RouteScroll, BackgroundField)
+│   ├── layout/             # Disc navigation, footer, skip link
+│   ├── motion/             # Water background and Lenis wrappers (SmoothScroll, RouteScroll)
 │   ├── sections/           # Home sections (hero, about, experience, skills, projects, education, contact)
-│   └── ui/                 # Shared pieces (section header, project cover, marquee, magnetic, expandable rows)
+│   └── ui/                 # Shared pieces (section header, project cover, expandable rows, WebGL notice)
 │
 ├── content/                # Static data (JSON)
 │   ├── cv.json             # CV data
@@ -83,7 +83,7 @@ dev-portfolio/
 ├── lib/
 │   ├── content.ts          # Typed getters for the JSON content
 │   ├── nav.ts              # Home sections used by the navigation
-│   └── motion/             # GSAP setup (plugins, easings, durations), reduced-motion hook and the background shader
+│   └── motion/             # GSAP ticker, disc and water shaders, playback state and reduced-motion hook
 │
 ├── styles/
 │   ├── _tokens.scss        # Design tokens (colors, type scale, spacing, motion)

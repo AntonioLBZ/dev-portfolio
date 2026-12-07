@@ -2,19 +2,18 @@
 
 import { ReactLenis, useLenis } from 'lenis/react';
 import { useEffect } from 'react';
-import { gsap, ScrollTrigger } from '@/lib/motion/gsap';
+import { gsap } from '@/lib/motion/gsap';
 import { useReducedMotion } from '@/lib/motion/use-reduced-motion';
 import { RouteScroll } from './route-scroll';
 
-// Drives Lenis from the GSAP ticker, in sync with ScrollTrigger
+// Drives Lenis from the GSAP ticker, in step with the shaders
 function GsapBridge() {
-    const lenis = useLenis(ScrollTrigger.update);
+    const lenis = useLenis();
 
     useEffect(() => {
         if (!lenis) return;
         const update = (time: number) => lenis.raf(time * 1000);
         gsap.ticker.add(update);
-        gsap.ticker.lagSmoothing(0);
         return () => gsap.ticker.remove(update);
     }, [lenis]);
 
