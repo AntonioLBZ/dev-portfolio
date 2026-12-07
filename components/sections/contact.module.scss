@@ -1,63 +1,35 @@
 .contact {
-    padding-block-end: calc(var(--space-2xl) * 1.5);
+    align-content: center;
+    display: grid;
+    min-height: 80svh;
 }
 
 .contact__links {
-    container-type: inline-size;
     display: grid;
-    gap: var(--space-lg);
+    gap: var(--space-md);
     justify-items: start;
 }
 
-.contact__email {
-    background-image: linear-gradient(var(--color-accent), var(--color-accent));
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    background-size: 100% 2px;
-    font-family: var(--font-display);
-
-    // Shrinks to keep the address on one line: container width / (chars × ~0.4em per char in the display font);
-    // it wraps only if the user's text spacing makes it wider
-    font-size: clamp(var(--text-xl), 100cqi / (var(--chars) * 0.4), var(--text-3xl));
-    line-height: var(--leading-snug);
-    overflow-wrap: anywhere;
-
-    // The underline draws in on hover/focus; without motion it is always shown
-    @media (prefers-reduced-motion: no-preference) {
-        @include hover {
-            background-size: 100% 2px;
-        }
-
-        background-size: 0% 2px;
-        transition: background-size var(--duration-slow) var(--ease-out-expo);
-
-        &:focus-visible {
-            background-size: 100% 2px;
-        }
+.contact__email,
+.contact__link {
+    @include hover {
+        text-decoration-color: currentcolor;
     }
+
+    text-decoration: underline var(--color-accent) 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color var(--duration-fast) ease;
 }
 
-// Magnetic wrapper: lets a long address shrink to the container
-.contact__links > span {
-    max-inline-size: 100%;
-    min-inline-size: 0;
+.contact__email {
+    font-size: var(--text-2xl);
+    font-weight: 300;
+    overflow-wrap: anywhere;
 }
 
 // Mail tag: kept in the text so it survives copying, but not shown
 .contact__email-tag {
     @include visually-hidden;
-}
-
-.contact__link {
-    @include label;
-
-    @include hover {
-        color: var(--color-accent);
-    }
-
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-3xs);
-    transition: color var(--duration-fast);
 }
 
 .contact__social {

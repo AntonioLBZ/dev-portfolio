@@ -1,0 +1,153 @@
+.disc-nav__bar {
+    align-items: center;
+    background: linear-gradient(var(--color-bg) 40%, transparent);
+    display: flex;
+    inset: 0 0 auto;
+    justify-content: space-between;
+    padding: var(--space-xs) var(--gutter) var(--space-md);
+    position: fixed;
+    z-index: calc(var(--z-header) + 1);
+}
+
+@include mq('lg') {
+    .disc-nav__bar {
+        display: none;
+    }
+}
+
+.disc-nav[data-open='true'] .disc-nav__bar {
+    background: none;
+}
+
+.disc-nav__name,
+.disc-nav__toggle {
+    align-items: center;
+    display: inline-flex;
+    min-block-size: 2.75rem;
+}
+
+.disc-nav__name {
+    font-stretch: 125%;
+}
+
+.disc-nav__toggle {
+    background-color: var(--color-glass);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-glass);
+    padding-inline: var(--space-md);
+}
+
+.disc-nav__backdrop {
+    backdrop-filter: blur(14px);
+    background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    inset: 0;
+    opacity: 0;
+    position: fixed;
+    transition:
+        opacity var(--duration-base) ease,
+        visibility 0s var(--duration-base);
+    visibility: hidden;
+    z-index: var(--z-header);
+}
+
+@include mq('lg') {
+    .disc-nav__backdrop {
+        display: none;
+    }
+}
+
+.disc-nav[data-open='true'] .disc-nav__backdrop {
+    opacity: 1;
+    transition: opacity var(--duration-base) ease;
+    visibility: visible;
+}
+
+// Same box as the disc; the labels hang outside. It needs a size to be captured by view transitions
+.disc-nav__nav {
+    --undocked: 0;
+
+    block-size: var(--disc);
+    inline-size: var(--disc);
+    inset: calc(50svh - var(--disc) / 2) auto auto calc(var(--disc-x) - var(--disc) / 2);
+    position: fixed;
+    visibility: hidden;
+    z-index: var(--z-header);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateX(-100vw) rotate(-60deg);
+        transition:
+            transform var(--duration-slow) var(--ease-out-expo),
+            visibility 0s var(--duration-base);
+    }
+}
+
+@include mq('lg') {
+    .disc-nav__nav {
+        transform: translateX(calc(var(--undocked) * var(--disc-shift)));
+        transition: none;
+        visibility: visible;
+    }
+}
+
+.disc-nav[data-open='true'] .disc-nav__nav {
+    transform: none;
+    transition-delay: 0s;
+    visibility: visible;
+}
+
+@include mq('lg') {
+    .disc-nav[data-open='true'] .disc-nav__nav {
+        transform: translateX(calc(var(--undocked) * var(--disc-shift)));
+    }
+}
+
+// First paint, before the scroll position is known
+@media (prefers-reduced-motion: no-preference) {
+    .disc-nav__nav[data-home='true'] {
+        --undocked: 1;
+    }
+}
+
+.disc-nav__item {
+    --reach: calc(var(--disc) / 2 + var(--space-2xs));
+
+    left: calc(50% + cos(var(--angle)) * var(--reach));
+    position: absolute;
+    top: calc(50% + sin(var(--angle)) * var(--reach));
+    transform: translateY(-50%);
+}
+
+.disc-nav__link {
+    align-items: center;
+    color: var(--color-text-muted);
+    display: flex;
+    font-size: var(--text-lg);
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-2xs);
+    white-space: nowrap;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            color var(--duration-fast) ease,
+            font-stretch var(--duration-base) var(--ease-out-expo),
+            translate var(--duration-base) var(--ease-out-expo);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-text);
+        translate: var(--space-2xs);
+    }
+
+    &[aria-current] {
+        color: var(--color-text);
+        font-stretch: 125%;
+        font-weight: 600;
+    }
+}
+
+@include mq('lg') {
+    .disc-nav__link {
+        font-size: var(--text-base);
+    }
+}

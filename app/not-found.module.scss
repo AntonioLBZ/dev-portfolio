@@ -7,24 +7,14 @@
     min-height: 100svh;
 }
 
-.not-found__code {
-    @include label;
-
-    color: var(--color-accent);
-}
-
 .not-found__title {
-    font-family: var(--font-display);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
+    @include heading;
 
-    em {
-        color: var(--color-accent);
-    }
+    font-size: var(--text-3xl);
 }
 
 .not-found__link {
-    @include label;
-
     justify-self: start;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }

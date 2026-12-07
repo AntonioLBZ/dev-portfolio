@@ -17,7 +17,7 @@ export function ProjectCover({ project, className, priority }: ProjectCoverProps
 
     return (
         <div className={[styles['project-cover'], className].filter(Boolean).join(' ')} style={style}>
-            <div className={inner} data-parallax={project.cover ? undefined : ''}>
+            <div className={inner}>
                 {project.cover ? (
                     <Image
                         src={project.cover}

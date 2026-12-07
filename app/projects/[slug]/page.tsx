@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
-import { Reveal } from '@/components/motion/reveal';
 import { ExternalLink } from '@/components/ui/external-link';
 import { ProjectCover } from '@/components/ui/project-cover';
 import { getProject, getProjects } from '@/lib/content';
@@ -31,56 +30,59 @@ export default async function ProjectPage({ params }: PageProps<'/projects/[slug
     ].filter((l): l is { href: string; label: string } => Boolean(l));
 
     return (
-        <article className={styles.project} data-accent={project.accent}>
-            <Link href="/#proyectos" className={styles.project__back}>
-                ← Volver
-            </Link>
+        <ViewTransition enter="page" exit="page" default="none">
+            <article className={styles.project}>
+                <Link href={`/#proyecto-${project.slug}`} className={styles.project__back}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 12H5M11 6l-6 6 6 6" />
+                    </svg>
+                    Volver a proyectos
+                </Link>
 
-            <header className={styles.project__header}>
-                <p className={styles.project__label}>
-                    {project.year} · {project.role}
-                    {project.placeholder && <span className={styles.project__badge}>Ejemplo</span>}
-                </p>
-                <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
+                <header className={styles.project__header}>
+                    <p className={styles.project__label}>
+                        {project.role}, {project.year}
+                        {project.placeholder && <span className={styles.project__badge}>Ejemplo</span>}
+                    </p>
                     <h1 className={styles.project__title}>{project.title}</h1>
+                    <p className={styles.project__summary}>{project.summary}</p>
+                </header>
+
+                <ViewTransition name={`project-cover-${project.slug}`} share="morph" default="none">
+                    <ProjectCover project={project} className={styles.project__cover} priority />
                 </ViewTransition>
-                <p className={styles.project__summary}>{project.summary}</p>
-            </header>
 
-            <ViewTransition name={`project-cover-${project.slug}`} share="morph" default="none">
-                <ProjectCover project={project} className={styles.project__cover} priority />
-            </ViewTransition>
-
-            <div className={styles.project__body}>
-                <Reveal stagger={0.1} className={styles.project__description}>
-                    {project.description.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                    ))}
-                </Reveal>
-
-                <Reveal stagger={0.1} className={styles.project__aside}>
-                    <div>
-                        <h2 className={styles.project__label}>Stack</h2>
-                        <ul className={styles.project__stack}>
-                            {project.stack.map((tech) => (
-                                <li key={tech}>{tech}</li>
-                            ))}
-                        </ul>
+                <div className={styles.project__body}>
+                    <div className={styles.project__description}>
+                        {project.description.map((paragraph) => (
+                            <p key={paragraph}>{paragraph}</p>
+                        ))}
                     </div>
-                    {links.length > 0 && (
+
+                    <div className={styles.project__aside}>
                         <div>
-                            <h2 className={styles.project__label}>Enlaces</h2>
-                            <ul className={styles.project__links}>
-                                {links.map((link) => (
-                                    <li key={link.href}>
-                                        <ExternalLink href={link.href}>{link.label}</ExternalLink>
-                                    </li>
+                            <h2 className={styles.project__label}>Stack</h2>
+                            <ul className={styles.project__stack}>
+                                {project.stack.map((tech) => (
+                                    <li key={tech}>{tech}</li>
                                 ))}
                             </ul>
                         </div>
-                    )}
-                </Reveal>
-            </div>
-        </article>
+                        {links.length > 0 && (
+                            <div>
+                                <h2 className={styles.project__label}>Enlaces</h2>
+                                <ul className={styles.project__links}>
+                                    {links.map((link) => (
+                                        <li key={link.href}>
+                                            <ExternalLink href={link.href}>{link.label}</ExternalLink>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </article>
+        </ViewTransition>
     );
 }

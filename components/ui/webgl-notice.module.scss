@@ -1,0 +1,38 @@
+.webgl-notice {
+    align-items: flex-start;
+    background-color: var(--color-glass);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    font-size: var(--text-sm);
+    gap: var(--space-2xs);
+    line-height: 1.5;
+    max-inline-size: 30rem;
+    padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) var(--space-sm);
+
+    p {
+        padding-block: var(--space-2xs);
+    }
+}
+
+.webgl-notice__close {
+    @include hover {
+        background-color: var(--color-glass-hover);
+    }
+
+    block-size: 2.75rem;
+    border-radius: var(--radius-full);
+    display: grid;
+    flex-shrink: 0;
+    inline-size: 2.75rem;
+    place-items: center;
+
+    svg {
+        block-size: 1.25rem;
+        fill: none;
+        inline-size: 1.25rem;
+        stroke: currentcolor;
+        stroke-linecap: round;
+        stroke-width: 1.5;
+    }
+}

@@ -1,36 +1,70 @@
+// --line: center of the timeline; --text: where the content starts
 .experience {
-    @include mq('md') {
-        padding-left: var(--space-lg);
-    }
+    --line: 0.75rem;
+    --text: 2.5rem;
+}
 
-    border-left: 1px solid var(--color-border);
-    display: grid;
-    gap: var(--space-xl);
-    padding-left: var(--space-md);
+@include mq('xl') {
+    .experience {
+        --line: 12rem;
+        --text: 14rem;
+    }
+}
+
+.experience__company,
+.experience__role {
+    padding-inline-start: var(--text);
     position: relative;
-}
 
-.experience__progress {
-    background-color: var(--color-accent);
-    inset: 0 auto 0 -1px;
-    position: absolute;
-    transform-origin: top;
-    width: 1px;
-}
-
-.experience__group {
-    @include mq('lg') {
-        gap: var(--space-lg);
-        grid-template-columns: 1fr 2fr;
+    // The line, one stretch per row
+    &::before {
+        background-color: var(--line-color, var(--color-line));
+        content: '';
+        inset: 0 auto 0 calc(var(--line) - 1px);
+        position: absolute;
+        width: 2px;
     }
 
-    display: grid;
-    gap: var(--space-md);
+    // Its markers
+    &::after {
+        border-radius: var(--radius-full);
+        content: '';
+        position: absolute;
+        transform: translateX(-50%);
+    }
+}
+
+.experience__company {
+    padding-block-end: var(--space-md);
+
+    // A small disc per company
+    &::after {
+        background: radial-gradient(
+            circle,
+            var(--color-bg) 0 18%,
+            var(--color-accent) 20% 26%,
+            var(--color-surface) 28% 60%,
+            var(--color-accent) 62%
+        );
+        block-size: 1.5rem;
+        inline-size: 1.5rem;
+        inset: 0.125rem auto auto var(--line);
+    }
+}
+
+// Current company
+.experience__group:has([data-current='true']) .experience__company {
+    --line-color: var(--color-accent);
+}
+
+// The line starts at the first disc
+.experience__group:first-child .experience__company::before {
+    inset-block-start: 0.875rem;
 }
 
 .experience__name {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
+    font-size: var(--text-lg);
+    font-stretch: 125%;
     line-height: var(--leading-snug);
 }
 
@@ -38,29 +72,68 @@
     @include label;
 }
 
-.experience__roles {
-    display: grid;
-    gap: var(--space-lg);
+.experience__role {
+    min-block-size: calc(var(--months) * 0.6rem);
+    padding-block-end: var(--space-lg);
+
+    &::after {
+        background-color: var(--color-bg);
+        block-size: 0.75rem;
+        border: 2px solid var(--color-line);
+        inline-size: 0.75rem;
+        inset: 0.5rem auto auto var(--line);
+    }
+
+    &[data-current='true'] {
+        --line-color: var(--color-accent);
+
+        &::after {
+            background-color: var(--color-accent);
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 0.3rem var(--color-glass-hover);
+        }
+    }
 }
 
-.experience__role {
-    border-bottom: 1px solid var(--color-border);
-    display: grid;
-    gap: var(--space-2xs);
-    padding-bottom: var(--space-lg);
+// The oldest stretch fades out
+.experience__group:last-child .experience__role:last-child::before {
+    background: linear-gradient(var(--color-line) 60%, transparent);
 }
 
 .experience__dates {
     @include label;
 
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-xs);
+    line-height: 1.75rem;
+}
+
+.experience__duration {
     color: var(--color-accent);
 }
 
-.experience__position {
-    font-size: var(--text-lg);
+@include mq('xl') {
+    .experience__dates {
+        align-items: flex-end;
+        flex-direction: column;
+        inset: 0 auto auto 0;
+        position: absolute;
+        width: calc(var(--line) - 1.5rem);
+    }
+
+    .experience__duration {
+        line-height: 1.2;
+    }
 }
 
-.experience__description {
-    color: var(--color-text-muted);
-    max-width: 60ch;
+.experience__body {
+    display: grid;
+    gap: var(--space-3xs);
+    max-width: 52ch;
+}
+
+.experience__position {
+    font-size: var(--text-base);
+    font-weight: 600;
 }

@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import { ViewTransition } from 'react';
-import { Reveal } from '@/components/motion/reveal';
 import { ProjectCover } from '@/components/ui/project-cover';
 import { SectionHeader } from '@/components/ui/section-header';
 import section from '@/components/ui/section.module.scss';
 import { getProjects } from '@/lib/content';
-import { ProjectsParallax } from './projects-parallax';
 import styles from './projects.module.scss';
 
 export function Projects() {
@@ -13,53 +11,39 @@ export function Projects() {
 
     return (
         <section id="proyectos" className={section.section}>
-            <SectionHeader
-                index="04"
-                label="Proyectos"
-                title={
-                    <>
-                        Cosas que he <em>construido</em>
-                    </>
-                }
-            />
+            <SectionHeader title="Proyectos" />
 
-            <ProjectsParallax className={styles.projects}>
+            <div className={styles.projects}>
                 {projects.map((project) => (
-                    <Reveal as="article" key={project.slug} className={styles.projects__item}>
+                    <article key={project.slug} id={`proyecto-${project.slug}`} className={styles.projects__item}>
                         <Link
                             href={`/projects/${project.slug}`}
                             className={styles.projects__link}
-                            data-accent={project.accent}
+                            style={{ '--project-accent': project.accent } as React.CSSProperties}
                             aria-labelledby={`project-${project.slug}-title`}
                             aria-describedby={`project-${project.slug}-summary`}
                         >
-                            <ViewTransition name={`project-cover-${project.slug}`} share="morph" default="none">
-                                <ProjectCover project={project} className={styles.projects__cover} />
-                            </ViewTransition>
-                            <div className={styles.projects__meta}>
-                                <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
-                                    <h3 id={`project-${project.slug}-title`} className={styles.projects__title}>
-                                        {project.title}
-                                    </h3>
-                                </ViewTransition>
-                                <span className={styles.projects__year}>{project.year}</span>
+                            <div className={styles.projects__case}>
+                                <div className={styles.projects__tray} aria-hidden="true">
+                                    <span className={styles.projects__disc} />
+                                </div>
+                                <div className={styles.projects__lid}>
+                                    <ViewTransition name={`project-cover-${project.slug}`} share="morph" default="none">
+                                        <ProjectCover project={project} className={styles.projects__cover} />
+                                    </ViewTransition>
+                                </div>
                             </div>
-                            <p id={`project-${project.slug}-summary`} className={styles.projects__summary}>
-                                {project.summary}
-                            </p>
-                            <ul className={styles.projects__stack} aria-label="Tecnologías">
-                                {project.stack.map((tech) => (
-                                    <li key={tech}>{tech}</li>
-                                ))}
-                            </ul>
-                            <span className={styles.projects__cta} aria-hidden="true">
-                                Ver proyecto
-                                <span className={styles['projects__cta-arrow']}>→</span>
-                            </span>
+                            <div className={styles.projects__notes}>
+                                <h3 id={`project-${project.slug}-title`} className={styles.projects__title}>
+                                    {project.title}
+                                </h3>
+                                <p id={`project-${project.slug}-summary`}>{project.summary}</p>
+                                <p className={styles.projects__stack}>{project.stack.slice(0, 5).join(', ')}</p>
+                            </div>
                         </Link>
-                    </Reveal>
+                    </article>
                 ))}
-            </ProjectsParallax>
+            </div>
         </section>
     );
 }

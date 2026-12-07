@@ -1,0 +1,126 @@
+.disc {
+    inset: 0;
+    position: absolute;
+}
+
+.disc__surface,
+.disc__print {
+    block-size: 100%;
+    inline-size: 100%;
+    inset: 0;
+    position: absolute;
+}
+
+// Without WebGL2 (no GPU acceleration): same disc in gradients, the light still points at the section
+@property --beam {
+    inherits: true;
+    initial-value: 0deg;
+    syntax: '<angle>';
+}
+
+.disc__surface[data-fallback] {
+    background:
+        // Rims
+        radial-gradient(
+            closest-side,
+            transparent 15%,
+            rgb(168 230 255 / 55%) 15.4% 16%,
+            transparent 16.6% 29.6%,
+            rgb(168 230 255 / 22%) 30% 30.4%,
+            transparent 30.8% 37%,
+            rgb(168 230 255 / 30%) 37.4% 37.8%,
+            transparent 38.2% 96.4%,
+            rgb(168 230 255 / 60%) 97.2% 98%,
+            transparent 98.6%
+        ),
+        // Clear plastic around the hub, over the data area
+        radial-gradient(closest-side, rgb(13 44 63 / 88%) 37.4%, transparent 37.8%),
+        // Tracks
+        repeating-radial-gradient(
+                closest-side,
+                rgb(8 32 47 / 34%) 0 0.5%,
+                transparent 0.9% 2.1%,
+                rgb(8 32 47 / 18%) 2.5% 3.1%,
+                transparent 3.5% 5.3%
+            ),
+        // Light: the main wedge at --beam, its reflection and two faint ones. 0deg is 3 o'clock
+        conic-gradient(
+                from calc(var(--beam) + 90deg),
+                rgb(226 247 255 / 92%),
+                rgb(185 184 242 / 80%) 1.6%,
+                rgb(92 190 222 / 62%) 4%,
+                transparent 8.5% 15%,
+                rgb(150 150 220 / 26%) 18.5%,
+                transparent 22% 43%,
+                rgb(92 190 222 / 34%) 47%,
+                rgb(185 184 242 / 48%) 50%,
+                rgb(92 190 222 / 34%) 53%,
+                transparent 57% 76%,
+                rgb(92 190 222 / 26%) 79.5%,
+                transparent 83% 91.5%,
+                rgb(92 190 222 / 62%) 96%,
+                rgb(185 184 242 / 80%) 98.4%,
+                rgb(226 247 255 / 92%)
+            ),
+        linear-gradient(#1b4d66, #0f3347);
+    border-radius: var(--radius-full);
+    mask: radial-gradient(closest-side, transparent 14.6%, #000 15% 98.4%, transparent 98.8%);
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: --beam var(--duration-slow) var(--ease-out-expo);
+    }
+}
+
+// Own layer, so the text is rasterized once and the GPU turns it. Repainting it at a new angle every frame
+// leaks a glyph cache entry each time in Chromium, until the tab runs out of file descriptors and freezes
+.disc__print {
+    will-change: transform;
+}
+
+.disc__print text {
+    fill: var(--color-text);
+    font-size: 4.6px;
+    font-stretch: 125%;
+    opacity: 0.8;
+}
+
+.disc__separator {
+    fill: var(--color-accent);
+}
+
+.disc__hub {
+    @include hover {
+        color: var(--color-accent);
+    }
+
+    block-size: max(2.75rem, 13.5%);
+    border-radius: var(--radius-full);
+    display: grid;
+    inline-size: max(2.75rem, 13.5%);
+    inset: 50% auto auto 50%;
+    place-items: center;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: color var(--duration-fast) ease;
+
+    svg {
+        block-size: 1.5rem;
+        fill: none;
+        inline-size: 1.5rem;
+        stroke: currentcolor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.5;
+    }
+}
+
+// Nothing moves, so there is nothing to stop
+@include reduced-motion {
+    .disc__hub {
+        display: none;
+    }
+}
+
+.disc__label {
+    @include visually-hidden;
+}

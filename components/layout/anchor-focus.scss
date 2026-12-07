@@ -1,5 +1,6 @@
-// Programmatic focus targets (<main>, sections) aren't interactive: no ring
+// Programmatic focus targets (<main>, sections, projects) aren't interactive: no ring
 main[tabindex='-1']:focus,
-section[tabindex='-1']:focus {
+section[tabindex='-1']:focus,
+article[tabindex='-1']:focus {
     outline: none;
 }

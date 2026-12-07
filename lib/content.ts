@@ -140,3 +140,25 @@ export function formatDate(date: string): string {
 
     return `${spanishMonths[monthIndex]} ${year}`;
 }
+
+// Whole months between two "MM/YYYY" dates; "Actual" counts up to the build date
+export function monthsBetween(start: string, end: string): number {
+    const toMonths = (date: string) => {
+        const [month, year] = date.split('/').map(Number);
+        return year * 12 + month;
+    };
+    const now = new Date();
+    return toMonths(end === 'Actual' ? `${now.getMonth() + 1}/${now.getFullYear()}` : end) - toMonths(start);
+}
+
+// 18 -> "1 año y 6 meses"
+export function formatDuration(months: number): string {
+    const years = Math.floor(months / 12);
+    const rest = months % 12;
+    return [
+        years > 0 && `${years} ${years === 1 ? 'año' : 'años'}`,
+        rest > 0 && `${rest} ${rest === 1 ? 'mes' : 'meses'}`,
+    ]
+        .filter(Boolean)
+        .join(' y ');
+}

@@ -1,5 +1,4 @@
 @mixin container {
-    margin-inline: auto;
     max-width: var(--container-max);
     padding-inline: var(--gutter);
     width: 100%;
@@ -35,11 +34,15 @@
     white-space: nowrap;
 }
 
-// Small mono label: dates, section indices
+// Secondary text: dates, places
 @mixin label {
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+}
+
+@mixin heading {
+    font-stretch: 125%;
+    font-weight: 300;
+    letter-spacing: var(--tracking-tight);
+    line-height: var(--leading-tight);
 }

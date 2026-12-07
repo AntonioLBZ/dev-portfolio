@@ -1,3 +1,5 @@
+@use 'abstracts' as *;
+
 html {
     background-color: var(--color-bg);
     color-scheme: dark;
@@ -15,15 +17,10 @@ body {
     min-height: 100svh;
 }
 
-// Subtle grain over the whole site
-body::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    content: '';
-    inset: 0;
-    opacity: 0.05;
-    pointer-events: none;
-    position: fixed;
-    z-index: var(--z-overlay);
+// Clears the docked disc
+main,
+footer {
+    margin-inline-start: var(--rail);
 }
 
 ::selection {
@@ -36,30 +33,65 @@ body::after {
     outline-offset: 3px;
 }
 
-// Initial state of animated elements; avoids a flash before hydration.
-// Only under `html.js` (set by the layout's inline script): without scripts the content stays visible
-@media (prefers-reduced-motion: no-preference) {
-    .js [data-reveal] {
-        opacity: 0;
-    }
-}
-
 // Route transitions (React ViewTransition)
 // Lets clicks reach the live page while the overlay animates
 ::view-transition {
     pointer-events: none;
 }
 
+// The water stays live behind the transition: no snapshot, no crossfade
+::view-transition-old(root) {
+    display: none;
+}
+
+::view-transition-new(root) {
+    animation: none;
+}
+
+// The navigation too. Named here because CSS Modules would rename it
+[data-transition='bar'] {
+    view-transition-name: bar;
+}
+
+@include mq('lg') {
+    [data-transition='disc'] {
+        view-transition-name: disc;
+    }
+}
+
+::view-transition-group(.morph) {
+    z-index: 1;
+}
+
+::view-transition-group(bar),
+::view-transition-group(disc) {
+    z-index: 2;
+}
+
+::view-transition-old(bar),
+::view-transition-old(disc) {
+    display: none;
+}
+
+::view-transition-new(bar),
+::view-transition-new(disc) {
+    animation: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation-duration: var(--duration-base);
-        animation-timing-function: var(--ease-out-expo);
+    ::view-transition-group(disc),
+    ::view-transition-group(.morph) {
+        animation-duration: 550ms;
+        animation-timing-function: var(--ease-in-out-soft);
     }
 
-    ::view-transition-group(*) {
-        animation-duration: var(--duration-slow);
-        animation-timing-function: var(--ease-out-expo);
+    // Old content leaves first, so the two texts never overlap
+    ::view-transition-old(.page) {
+        animation: page-fade 160ms ease-out both reverse;
+    }
+
+    ::view-transition-new(.page) {
+        animation: page-fade 320ms ease-out 200ms both;
     }
 }
 
@@ -67,17 +99,34 @@ body::after {
     ::view-transition-old(*),
     ::view-transition-new(*),
     ::view-transition-group(*) {
-        animation-duration: 0s;
+        animation: none;
+    }
+
+    ::view-transition-old(*) {
+        display: none;
     }
 }
 
-// Shared-element morph (project cover and title)
+@keyframes page-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+// Project cover: 4:3 in the list, 16:9 in the detail page. Cropped from the bottom instead of stretched
 ::view-transition-image-pair(.morph) {
-    animation-name: via-blur;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
 }
 
-@keyframes via-blur {
-    30% {
-        filter: blur(4px);
-    }
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+// Same picture on both sides: the new one covers the old one, without a crossfade
+::view-transition-new(.morph) {
+    animation: none;
 }

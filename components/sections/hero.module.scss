@@ -1,86 +1,60 @@
 .hero {
     @include container;
 
-    display: grid;
-    gap: var(--space-xl);
-    grid-template-rows: auto 1fr auto;
-    min-height: 100svh;
-    padding-block: calc(var(--space-xl) + var(--space-md)) var(--space-lg);
-}
-
-.hero__top {
-    @include label;
-
+    align-items: flex-start;
     display: flex;
-    justify-content: space-between;
-}
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-height: 100svh;
 
-.hero__name {
-    align-self: end;
-    font-family: var(--font-display);
-    font-size: var(--text-display);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
+    // The top clears the mobile bar
+    padding-block: 5rem var(--space-2xl);
 
-    em {
-        color: var(--color-accent);
+    // Clears the disc while it is fully in view
+    @media (prefers-reduced-motion: no-preference) {
+        @include mq('lg') {
+            margin-inline-start: var(--disc-shift);
+            width: auto;
+        }
     }
 }
 
-.hero__bottom {
-    align-items: end;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-lg);
-    justify-content: space-between;
+@include mq('lg') {
+    .hero {
+        padding-block: var(--space-lg);
+    }
+}
+
+// At the bottom on mobile, centered next to the disc on desktop
+.hero__intro {
+    display: grid;
+    gap: var(--space-md);
+    margin-block-start: auto;
+}
+
+@include mq('lg') {
+    .hero__intro {
+        margin-block: auto;
+    }
+}
+
+// One word per line
+.hero__name {
+    @include heading;
+
+    font-size: var(--text-display);
+    max-inline-size: min-content;
+}
+
+@include mq('lg') {
+    .hero__name {
+        font-size: clamp(2.75rem, 5.4vw, 6.5rem);
+    }
 }
 
 .hero__role {
     color: var(--color-text-muted);
     font-size: var(--text-lg);
-    line-height: var(--leading-snug);
+    line-height: 1.45;
     max-width: 32ch;
-
-    em {
-        color: var(--color-text);
-        font-family: var(--font-display);
-    }
-}
-
-.hero__scroll {
-    @include label;
-
-    align-items: center;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2xs);
-}
-
-.hero__line {
-    background-color: var(--color-border);
-    block-size: 3.5rem;
-    inline-size: 1px;
-    overflow: hidden;
-    position: relative;
-
-    &::after {
-        background-color: var(--color-accent);
-        content: '';
-        inset: 0;
-        position: absolute;
-
-        @media (prefers-reduced-motion: no-preference) {
-            animation: scroll-line 2s var(--ease-in-out-quart) infinite;
-        }
-    }
-}
-
-@keyframes scroll-line {
-    0% {
-        transform: translateY(-100%);
-    }
-
-    100% {
-        transform: translateY(100%);
-    }
 }

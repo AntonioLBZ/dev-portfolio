@@ -103,7 +103,7 @@
         "role": "Diseño y desarrollo",
         "stack": ["Next.js 16", "React 19", "TypeScript", "SCSS", "GSAP", "Lenis", "WebGL", "Cloudflare Workers"],
         "cover": "/projects/dev-portfolio.webp",
-        "accent": "#ff5a1f",
+        "accent": "#8ed8f5",
         "links": {
             "repo": "https://github.com/AntonioLBZ/dev-portfolio",
             "live": "https://albz.app"

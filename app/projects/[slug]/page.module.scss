@@ -7,14 +7,38 @@
 }
 
 .project__back {
-    @include label;
+    align-items: center;
+    background-color: var(--color-glass);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-glass);
+    display: inline-flex;
+    gap: var(--space-xs);
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding-inline: var(--space-sm) var(--space-md);
+    transition: background-color var(--duration-fast) ease;
 
-    @include hover {
-        color: var(--color-accent);
+    svg {
+        block-size: 1.25rem;
+        fill: none;
+        inline-size: 1.25rem;
+        stroke: var(--color-accent);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.75;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: translate var(--duration-base) var(--ease-out-expo);
+        }
     }
 
-    justify-self: start;
-    transition: color var(--duration-fast) ease;
+    &:hover {
+        background-color: var(--color-glass-hover);
+
+        svg {
+            translate: -0.25rem;
+        }
+    }
 }
 
 .project__header {
@@ -38,10 +62,9 @@
 }
 
 .project__title {
-    font-family: var(--font-display);
+    @include heading;
+
     font-size: var(--text-display);
-    letter-spacing: var(--tracking-tight);
-    line-height: var(--leading-tight);
 }
 
 .project__summary {
@@ -55,7 +78,7 @@
 }
 
 .project__body {
-    @include mq('lg') {
+    @include mq('xl') {
         grid-template-columns: 2fr 1fr;
     }
 
@@ -65,9 +88,8 @@
 
 .project__description {
     display: grid;
-    font-size: var(--text-lg);
     gap: var(--space-md);
-    max-width: 60ch;
+    max-width: 62ch;
 }
 
 .project__aside {
@@ -78,19 +100,9 @@
 
 .project__stack,
 .project__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
+    display: grid;
+    gap: var(--space-3xs);
     margin-top: var(--space-xs);
-}
-
-.project__stack li {
-    @include label;
-
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    color: var(--color-text);
-    padding: var(--space-3xs) var(--space-xs);
 }
 
 .project__links a {

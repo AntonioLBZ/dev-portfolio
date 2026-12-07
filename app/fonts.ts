@@ -1,18 +1,8 @@
-import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
+import { Encode_Sans } from 'next/font/google';
 
-export const instrumentSerif = Instrument_Serif({
-    style: ['normal', 'italic'],
+// One family: expanded and light for headings, normal width for text
+export const encodeSans = Encode_Sans({
+    axes: ['wdth'],
     subsets: ['latin', 'latin-ext'],
-    variable: '--font-instrument-serif',
-    weight: '400',
-});
-
-export const geist = Geist({
-    subsets: ['latin', 'latin-ext'],
-    variable: '--font-geist',
-});
-
-export const geistMono = Geist_Mono({
-    subsets: ['latin'],
-    variable: '--font-geist-mono',
+    variable: '--font-encode-sans',
 });

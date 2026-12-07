@@ -1,7 +1,5 @@
 import { ExternalLink } from '@/components/ui/external-link';
 import { SectionHeader } from '@/components/ui/section-header';
-import { Magnetic } from '@/components/ui/magnetic';
-import { Reveal } from '@/components/motion/reveal';
 import section from '@/components/ui/section.module.scss';
 import { getProfile } from '@/lib/content';
 import styles from './contact.module.scss';
@@ -16,30 +14,17 @@ export function Contact() {
 
     return (
         <section id="contacto" className={`${section.section} ${styles.contact}`}>
-            <SectionHeader
-                index="06"
-                label="Contacto"
-                title={
-                    <>
-                        ¿<em>Hablamos</em>?
-                    </>
-                }
-            />
+            <SectionHeader title="Contacto" />
 
-            <Reveal className={styles.contact__links}>
-                <Magnetic>
-                    <a
-                        href={`mailto:${user}+${MAIL_TAG}@${domain}`}
-                        className={styles.contact__email}
-                        style={{ '--chars': email.length } as React.CSSProperties}
-                    >
-                        {user}
-                        <span className={styles['contact__email-tag']} aria-hidden="true">
-                            {`+${MAIL_TAG}`}
-                        </span>
-                        {`@${domain}`}
-                    </a>
-                </Magnetic>
+            <div className={styles.contact__links}>
+                <a href={`mailto:${user}+${MAIL_TAG}@${domain}`} className={styles.contact__email}>
+                    {user}
+                    <span className={styles['contact__email-tag']} aria-hidden="true">
+                        {`+${MAIL_TAG}`}
+                    </span>
+                    {`@${domain}`}
+                </a>
+
                 <div className={styles.contact__social}>
                     <ExternalLink href={github} className={styles.contact__link}>
                         GitHub
@@ -48,7 +33,7 @@ export function Contact() {
                         LinkedIn
                     </ExternalLink>
                 </div>
-            </Reveal>
+            </div>
         </section>
     );
 }

@@ -1,6 +1,3 @@
-import { Reveal } from '@/components/motion/reveal';
-import { Marquee } from '@/components/ui/marquee';
-import { MarqueeGroup } from '@/components/ui/marquee-group';
 import { SectionHeader } from '@/components/ui/section-header';
 import section from '@/components/ui/section.module.scss';
 import { getSkills } from '@/lib/content';
@@ -8,50 +5,28 @@ import styles from './skills.module.scss';
 
 export function Skills() {
     const skills = getSkills();
-
-    const rowOne = skills.frontend;
-    const rowTwo = [...skills.tools, ...skills.ai, ...skills.backend];
-
     const categories = [
-        { title: 'Frontend', items: skills.frontend },
         { title: 'Calidad', items: skills.quality },
         { title: 'Herramientas', items: skills.tools },
-        { title: 'IA', items: skills.ai },
         { title: 'Backend y datos', items: skills.backend },
+        { title: 'IA', items: skills.ai },
         { title: 'Otros lenguajes', items: skills.otherLanguages },
     ];
 
     return (
         <section id="stack" className={section.section}>
-            <SectionHeader
-                index="03"
-                label="Stack"
-                title={
-                    <>
-                        Herramientas del <em>día a día</em>
-                    </>
-                }
-            />
+            <SectionHeader title="Stack" />
 
-            <MarqueeGroup className={styles.skills__marquees}>
-                <Marquee items={rowOne} />
-                <Marquee items={rowTwo} reverse />
-            </MarqueeGroup>
+            <p className={styles.skills__main}>{skills.frontend.join(', ')}.</p>
 
-            <Reveal stagger={0.1} className={styles.skills__grid}>
+            <dl className={styles.skills__list}>
                 {categories.map((category) => (
-                    <article key={category.title} className={styles.skills__card}>
-                        <h3 className={styles.skills__title}>{category.title}</h3>
-                        <ul className={styles.skills__tags}>
-                            {category.items.map((item) => (
-                                <li key={item} className={styles.skills__tag}>
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </article>
+                    <div key={category.title} className={styles.skills__row}>
+                        <dt className={styles.skills__title}>{category.title}</dt>
+                        <dd>{category.items.join(', ')}</dd>
+                    </div>
                 ))}
-            </Reveal>
+            </dl>
         </section>
     );
 }

@@ -5,12 +5,11 @@ export function Footer() {
     const { name } = getProfile();
 
     return (
-        <footer className={styles.footer}>
+        <footer>
             <div className={styles.footer__inner}>
                 <span>
                     © {new Date().getFullYear()} {name}
                 </span>
-                <span>Hecho con Next.js, SCSS y GSAP</span>
             </div>
         </footer>
     );

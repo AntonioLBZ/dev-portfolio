@@ -1,23 +1,21 @@
 .education {
-    @include mq('lg') {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
     display: grid;
     gap: var(--space-xl);
 }
 
 .education__block {
+    @include mq('xl') {
+        grid-template-columns: 13rem 1fr;
+    }
+
     align-content: start;
     display: grid;
-    gap: var(--space-md);
+    gap: var(--space-sm);
 }
 
 .education__heading {
-    @include label;
-
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-xs);
+    font-size: var(--text-lg);
+    font-stretch: 125%;
 }
 
 .education__list {
@@ -29,6 +27,10 @@
 .education__language {
     border-bottom: 1px solid var(--color-border);
     padding-block: var(--space-sm);
+
+    &:first-child {
+        padding-block-start: 0;
+    }
 }
 
 .education__language {
@@ -43,8 +45,8 @@
 }
 
 .education__title {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
+    font-weight: 600;
     line-height: var(--leading-snug);
 
     @media (prefers-reduced-motion: no-preference) {
@@ -54,6 +56,7 @@
 
 .education__cert-title {
     font-size: var(--text-base);
+    font-weight: 600;
 
     @media (prefers-reduced-motion: no-preference) {
         transition: color var(--duration-base) ease;
@@ -83,7 +86,6 @@
 }
 
 .education__credential-id {
-    font-family: var(--font-mono);
     font-size: var(--text-sm);
     overflow-wrap: anywhere;
 }

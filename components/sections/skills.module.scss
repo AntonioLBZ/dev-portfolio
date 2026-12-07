@@ -1,46 +1,25 @@
-.skills__marquees {
-    margin-block-end: var(--space-xl);
+// Frontend is the job, so it gets the large type
+.skills__main {
+    font-size: var(--text-2xl);
+    font-weight: 300;
+    line-height: 1.35;
+    margin-block-end: var(--space-lg);
 }
 
-.skills__grid {
-    @include mq('md') {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.skills__list {
+    display: grid;
+    gap: var(--space-sm);
+}
 
-    @include mq('lg') {
-        grid-template-columns: repeat(3, 1fr);
+.skills__row {
+    @include mq('xl') {
+        grid-template-columns: 13rem 1fr;
     }
 
     display: grid;
-    gap: var(--space-md);
-}
-
-.skills__card {
-    align-content: start;
-    background-color: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    display: grid;
-    gap: var(--space-md);
-    padding: var(--space-md);
+    gap: 0 var(--space-sm);
 }
 
 .skills__title {
-    @include label;
-
-    color: var(--color-accent);
-}
-
-.skills__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2xs);
-}
-
-.skills__tag {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-full);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    padding: var(--space-3xs) var(--space-xs);
+    color: var(--color-text-muted);
 }

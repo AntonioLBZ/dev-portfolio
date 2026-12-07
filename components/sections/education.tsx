@@ -1,4 +1,3 @@
-import { Reveal } from '@/components/motion/reveal';
 import { ExpandableGroup, ExpandableItem } from '@/components/ui/expandable';
 import { ExternalLink } from '@/components/ui/external-link';
 import { SectionHeader } from '@/components/ui/section-header';
@@ -13,21 +12,13 @@ export function Education() {
 
     return (
         <section id="formacion" className={section.section}>
-            <SectionHeader
-                index="05"
-                label="Formación"
-                title={
-                    <>
-                        Siempre <em>aprendiendo</em>
-                    </>
-                }
-            />
+            <SectionHeader title="Formación" />
 
             <ExpandableGroup>
                 <div className={styles.education}>
                     <div className={styles.education__block}>
                         <h3 className={styles.education__heading}>Estudios</h3>
-                        <Reveal as="ol" stagger={0.1} className={styles.education__list}>
+                        <ol className={styles.education__list}>
                             {education.map((item) => (
                                 <ExpandableItem
                                     key={`${item.title}-${item.startDate}`}
@@ -38,18 +29,18 @@ export function Education() {
                                     }
                                 >
                                     <p className={styles.education__dates}>
-                                        {formatDate(item.startDate)} — {formatDate(item.endDate)}
+                                        {formatDate(item.startDate)} a {formatDate(item.endDate)}
                                     </p>
                                     <h4 className={styles.education__title}>{item.title}</h4>
                                     <p className={styles.education__meta}>{item.institution}</p>
                                 </ExpandableItem>
                             ))}
-                        </Reveal>
+                        </ol>
                     </div>
 
                     <div className={styles.education__block}>
                         <h3 className={styles.education__heading}>Certificaciones</h3>
-                        <Reveal as="ul" stagger={0.06} className={styles.education__list}>
+                        <ul className={styles.education__list}>
                             {certifications.map((cert) => (
                                 <ExpandableItem
                                     key={`${cert.title}-${cert.issueDate}`}
@@ -85,12 +76,12 @@ export function Education() {
                                     <p className={styles.education__dates}>{formatDate(cert.issueDate)}</p>
                                 </ExpandableItem>
                             ))}
-                        </Reveal>
+                        </ul>
                     </div>
 
                     <div className={styles.education__block}>
                         <h3 className={styles.education__heading}>Idiomas</h3>
-                        <Reveal as="ul" stagger={0.08} className={styles.education__list}>
+                        <ul className={styles.education__list}>
                             {languages.native.map((language) => (
                                 <li key={language} className={styles.education__language}>
                                     <span className={styles.education__title}>{language}</span>
@@ -103,7 +94,7 @@ export function Education() {
                                     <span className={styles.education__dates}>{item.level}</span>
                                 </li>
                             ))}
-                        </Reveal>
+                        </ul>
                     </div>
                 </div>
             </ExpandableGroup>
