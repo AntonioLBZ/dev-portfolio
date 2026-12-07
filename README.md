@@ -1,7 +1,7 @@
 # dev-portfolio
 
-Personal portfolio of a frontend developer (React/TypeScript/CSS): a one-page site with scroll-driven animations and a
-detail page per project. The UI is in Spanish.
+Personal portfolio of a frontend developer (React/TypeScript/CSS): a one-page site navigated with a
+spinning glass disc, and a detail page per project. The UI is in Spanish.
 
 **Live:** [albz.app](https://albz.app)
 
@@ -10,8 +10,8 @@ detail page per project. The UI is in Spanish.
 - **Framework:** Next.js 16 (App Router, Turbopack) + React 19
 - **Language:** TypeScript (strict mode)
 - **Styling:** SCSS (CSS Modules) on top of design tokens defined as CSS custom properties
-- **Motion:** GSAP (ScrollTrigger, SplitText) + Lenis smooth scroll + View Transitions between routes; always respects
-  `prefers-reduced-motion`
+- **Motion:** WebGL2 shaders (disc and water, with a CSS fallback), Lenis smooth scroll driven by the GSAP ticker and
+  View Transitions between routes; always respects `prefers-reduced-motion`
 - **Linting:** ESLint, Prettier and Stylelint (SCSS)
 - **Package manager:** pnpm
 - **Deployment:** Cloudflare Workers (static export)
@@ -44,7 +44,7 @@ Dependencies are pinned to exact versions. pnpm 11 ignores `save-exact` in `.npm
 
 | Route              | Description                                                                 |
 | ------------------ | --------------------------------------------------------------------------- |
-| `/`                | One-page home: hero, about, experience, stack, projects, education, contact |
+| `/`                | One-page home: hero, projects, experience, stack, education, about, contact |
 | `/projects/[slug]` | Project detail (static, one page per entry in `content/projects.json`)      |
 
 ## Content

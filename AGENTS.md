@@ -32,45 +32,53 @@ pnpm lint:css:fix
 - Routes (`app/`, no i18n): `/` (one-page home built from `components/sections/*`), `/projects/[slug]` (static, `generateStaticParams`, `dynamicParams = false`).
 - Content lives in JSON and is read **only** through `lib/content.ts` getters:
     - `content/cv.json` (typed by `types/cv.ts`) → profile, experience, education, skills… `getProfile()` only exposes city and country from `address`. The repo is public: never add private data (phone, birth date, street address). A certification may carry an optional `credentialUrl` (shown as "Ver credencial" next to `credentialId` when expanded).
-    - `content/projects.json` (typed by `types/project.ts`) → projects. `placeholder: true` marks example entries; `cover` is optional (a gradient from `accent` is generated otherwise); images live in `public/projects/<slug>.webp`, 4:3 (1440×1080) like the card and anchored at the top (the detail page is 16:9 and crops the bottom); a cover image has no parallax.
+    - `content/projects.json` (typed by `types/project.ts`) → projects. `placeholder: true` marks example entries; `cover` is optional (a gradient from `accent` is generated otherwise); images live in `public/projects/<slug>.webp`, 4:3 (1440×1080) like the card and anchored at the top (the detail page is 16:9 and crops the bottom).
 - Static export (`output: 'export'`) served as Cloudflare Workers static assets (`wrangler.jsonc`, deploys from GitHub): no server runtime, so no route handlers, proxy, server actions or `next/image` optimization (`images.unoptimized`), and `next start` does not work.
-- Server components by default; only motion wrappers and `components/ui/expandable.tsx` are `'use client'`.
+- Server components by default; only the disc navigation, the water, the scroll wrappers, `components/ui/expandable.tsx` and `components/ui/webgl-notice.tsx` are `'use client'`.
+
+## Design
+
+The site is a compact disc under water: the disc is the navigation and its light is the selector. Dark blues with sky blue, one family (Encode Sans: expanded and light for headings, via the `heading` mixin). Avoid what the previous design had: italic accent words in titles, numbered or uppercase labels, mono type, marquees and fade-in reveals on every section.
+
+- `components/layout/disc-nav.tsx`: section index on the rim. From `lg` up it is always visible: on the home it opens in full view (`--undocked`) and docks on the left as the page scrolls. Below `lg` it slides in from the menu button. `lib/nav.ts` sets the sections; keep the order of `app/page.tsx`.
+- `components/layout/disc.tsx` + `lib/motion/disc-shader.ts`: the disc. The surface spins, the light doesn't: its wedge points at the active (or hovered/focused) section.
+- `components/motion/water.tsx` + `lib/motion/water-shader.ts`: fixed canvas behind the page (`z-index: -1`). `body` has no background so it shows through (`html` paints it).
+- `lib/motion/shader.ts`: shared WebGL2 setup. Without WebGL2 both canvases get `data-fallback` and are drawn with CSS gradients, and the hero shows `WebGLNotice` (dismissible, remembered in `localStorage`).
+- `--disc`, `--disc-x`, `--disc-shift` and `--rail` (left edge of the content) in `styles/_tokens.scss` size the whole layout.
 
 ## Motion
 
-- GSAP (+ ScrollTrigger, SplitText, `@gsap/react`) and Lenis. Always import from `@/lib/motion/gsap` (registers plugins once, exports `EASE`, `DURATION`, `MOTION_QUERY`).
-- `components/motion/smooth-scroll.tsx`: root Lenis driven by `gsap.ticker`, `anchors: true` (plain `<a href="#id">` scrolls smoothly).
+- GSAP is only the ticker and utils (`@/lib/motion/gsap`); it also drives Lenis.
+- `lib/motion/playback.ts`: play/pause state of the disc and the water, toggled from the hub of the disc.
+- Never repaint rotating text: the print on the disc has its own layer (`will-change: transform`) and only its `transform` changes. Repainting it at a new angle every frame leaks a glyph cache entry each time in Chromium, and the tab freezes when it runs out of file descriptors (about two minutes at 240 Hz). To check for leaks, watch the number of `/proc/<renderer pid>/fd` in a real Wayland window: headless doesn't reproduce it.
+- Shaders are capped at about 60 fps, whatever the refresh rate.
+- `components/motion/smooth-scroll.tsx`: root Lenis, `anchors: true` (plain `<a href="#id">` scrolls smoothly).
 - `components/motion/route-scroll.tsx`: Lenis keeps its own scroll state, which Next and the browser don't reset on navigation. It scrolls to the top on new routes and restores the saved position on back/forward. `stopInertiaOnNavigate` cuts in-flight inertia on link clicks.
-- `components/motion/background-field.tsx` + `lib/motion/contour-field.ts`: fixed WebGL2 canvas (`z-index: -1`, `pointer-events: none`) with faint contour lines. They drift with scroll, react to mouse hover and to taps on empty areas, and the glow takes the `data-accent` of the project in view or under the cursor. Static under reduced motion; no-op without WebGL2. `body` has no background so the canvas shows through (`html` paints it). Remove `<BackgroundField />` from `app/layout.tsx` to disable it.
 - `components/ui/expandable.tsx` (`ExpandableGroup` + `ExpandableItem`): rows with details revealed on mouse hover, tap or Enter/Space, one open per group. Used in the education section; an item without `details` renders as a plain row.
-- Reusable wrappers: `Reveal` (fade/translate on enter, optional `stagger`), `SplitHeading` (masked line/word reveal), `Magnetic`.
-- Animated elements get `data-reveal` → `opacity: 0` in CSS before hydration (no flash), only under `html.js` and `prefers-reduced-motion: no-preference`; the wrapper sets it visible. An inline script in the layout sets `js` on `<html>` before first paint and drops it after 5s, so without scripts (or with a bundle that never loads) the content stays visible. Once GSAP has run, the inline `opacity` it sets is what counts, not the class.
-- Every animation uses `gsap.matchMedia()` with a reduced-motion branch where content is fully visible. Animate only `transform`/`opacity`.
-- Route transitions: React `<ViewTransition name share="morph" default="none">` on project cover/title in both the card and the detail page. CSS in `styles/_base.scss`.
+- Every animation has a reduced-motion branch: still shaders, disc always docked. Animate only `transform`/`opacity`.
+- Route transitions: each page is wrapped in `<ViewTransition enter="page" exit="page" default="none">` and the project cover morphs between card and detail page (`share="morph"`). The water and the navigation stay live. CSS in `styles/_base.scss`; `view-transition-name` must be set there (`data-transition`), because CSS Modules renames it.
 
 ## Accessibility (WCAG 2.2 AA)
 
-- Never hide content before it is revealed with `visibility`/`autoAlpha`/`display`: it would leave the Tab order and the a11y tree. `Reveal` animates `opacity` + `y` only, and a `focusin` listener finishes the reveal so a focused element is never left invisible.
 - External links use `components/ui/external-link.tsx` (target/rel, decorative arrow, visually hidden "se abre en una pestaña nueva"), never a bare `target="_blank"`.
 - `components/layout/skip-link.tsx` targets `<main id="contenido" tabIndex={-1}>`. `components/layout/anchor-focus.tsx` focuses the target of in-page `#hash` links (and `/#id` after a route change), because Lenis scrolls but leaves focus behind. Sections get `tabindex="-1"` on demand; their ring is suppressed in `anchor-focus.scss`.
-- Header: it hides on scroll down but `.header:has(:focus-visible)` keeps it on screen. While the menu is open `main`, `footer` and anything marked `data-back-to-top`/`data-skip-link` are `inert` (add new fixed or floating UI to that list), Tab cycles inside the header, arrows/Home/End move between menu links and Escape closes it, returning focus to the toggle. Floating UI uses `--z-float`, below the header and menu.
-- Anything that moves by itself for more than 5s needs a pause control (`MarqueeGroup`, WCAG 2.2.2). Static is the default CSS; motion is added only inside `@media (prefers-reduced-motion: no-preference)`.
-- `SplitText` on anything but a heading takes `aria: 'none'`: its default puts an invalid `aria-label` on a `<p>` and `aria-hidden` on every word. Headings keep the default.
-- Contrast: `--color-text-muted` is 5.6:1 and `--color-text-subtle` 4.1:1 (large text only, e.g. the About reveal). Keep new text colours at 4.5:1 on `--color-bg` (3:1 for large text).
+- Disc navigation: arrows/Home/End move between sections and the active one has `aria-current`. While the mobile menu is open `main`, `footer` and `data-skip-link` are `inert` (add new fixed or floating UI to that list), Tab cycles inside the header and Escape closes it, returning focus to the toggle.
+- Anything that moves by itself for more than 5s needs a pause control (WCAG 2.2.2): the hub of the disc. Static is the default CSS; motion is added only inside `@media (prefers-reduced-motion: no-preference)`.
+- Contrast: keep text colours at 4.5:1 on `--color-bg` (3:1 for large text). The water adds light behind the text: keep it faint.
 - Expandable details also dismiss with Escape (hover and keyboard); their +/× icon shows on touch devices and on `:focus-visible`.
-- There are no a11y tests: audit with axe-core (WCAG 2.2 AA tags) in Chrome after scrolling the whole page, so every reveal has run.
+- There are no a11y tests: audit with axe-core (WCAG 2.2 AA tags) in Chrome on the home, a project page and the open mobile menu.
 
 ## SCSS
 
 - `styles/_tokens.scss`: all design tokens as CSS custom properties (`--color-*`, `--font-*`, `--text-*` fluid scale, `--space-*`, `--radius-*`, `--ease-*`, `--duration-*`, `--z-*`). Use tokens, never hardcode values.
-- `styles/abstracts/` (breakpoints `mq('sm'|'md'|'lg'|'xl')`, `container`, `hover`, `touch`, `reduced-motion`, `visually-hidden`, `label`) is auto-injected in every `.scss` via `sassOptions.additionalData` in `next.config.ts` — no `@use` needed.
+- `styles/abstracts/` (breakpoints `mq('sm'|'md'|'lg'|'xl')`, `container`, `hover`, `touch`, `reduced-motion`, `visually-hidden`, `label`, `heading`) is auto-injected in every entry `.scss` via `sassOptions.additionalData` in `next.config.ts` — no `@use` needed, except in partials (`styles/_tokens.scss`, `styles/_base.scss`).
 - `app/globals.scss` only `@use`s tokens, reset and base. Fonts come from `app/fonts.ts` (`next/font`).
 - Shared section wrapper: `components/ui/section.module.scss` + `SectionHeader`.
 - Stylelint (`.stylelintrc.mjs`) enforces:
     - BEM class names in kebab-case: `.card`, `.card__title`, `.card--active` (not `.cardHeader` or `.card_title`). Access hyphenated classes as `styles['contact-item']`.
     - Alphabetical property order; `@extend` before `@include`, both before declarations.
     - No `!important`.
-    - Sass emits declarations that follow an `@include` *after* it, so `@include reduced-motion`/`touch` cannot override a property declared in the same rule. Put transitions in `@media (prefers-reduced-motion: no-preference)` instead, and keep touch-only styles entirely inside `@include touch`.
+    - Sass emits declarations that follow an `@include` *after* it, so `@include mq`/`reduced-motion`/`touch` cannot override a property declared in the same rule. Wrap the whole rule instead (`@include mq('lg') { .card { … } }`). Put transitions in `@media (prefers-reduced-motion: no-preference)`, and keep touch-only styles entirely inside `@include touch`.
 - Run `pnpm lint:css:fix` before finishing; most of these are auto-fixable.
 
 ## Conventions

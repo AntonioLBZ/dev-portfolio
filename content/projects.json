@@ -93,10 +93,11 @@
     {
         "slug": "dev-portfolio",
         "title": "Dev Portfolio",
-        "summary": "Este portfolio: una web one-page con animaciones ligadas al scroll.",
+        "summary": "Este portfolio: una web one-page que se recorre con un disco de cristal.",
         "description": [
             "Portfolio personal hecho desde cero. Los estilos son SCSS modular sobre tokens CSS propios, sin framework de estilos, y los contenidos salen de archivos JSON.",
-            "Las animaciones usan GSAP (ScrollTrigger y SplitText), el scroll suave es de Lenis y las transiciones entre páginas, de la View Transitions API. Todas respetan prefers-reduced-motion. El fondo es un campo de líneas de contorno en WebGL2 que se mueve con el scroll y el ratón y toma el color del proyecto que tienes a la vista.",
+            "El menú es un disco que gira a la izquierda, con las secciones alrededor del borde. Su reflejo apunta a la sección en la que estás, o a la que señalas con el ratón. En el móvil se esconde y entra rodando al abrir el menú.",
+            "El disco y el agua del fondo son dos shaders de WebGL2 que reaccionan al scroll y al ratón, y se pueden parar desde el centro del disco. Sin WebGL2 se ve una versión hecha con degradados CSS, y con prefers-reduced-motion todo queda quieto. El scroll suave es de Lenis y las transiciones entre páginas, de la View Transitions API.",
             "Se exporta como sitio estático y se sirve desde Cloudflare Workers. La accesibilidad apunta a WCAG 2.2 AA: enlace para saltar al contenido, foco gestionado en los enlaces internos y menú que se maneja con el teclado."
         ],
         "year": "2026",
