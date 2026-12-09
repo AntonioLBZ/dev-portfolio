@@ -1,0 +1,16 @@
+content/cv.json
+  h_d4e4638a3ad1fe 2-199
+content/projects.json
+  h_d4e4638a3ad1fe 2-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "597d755fe13ff79ee0fdd2c9d5caf191cea5152d",
+  "prompts": {},
+  "humans": {
+    "h_d4e4638a3ad1fe": {
+      "author": "AntonioLBinditex <antoniolb@ext.inditex.com>"
+    }
+  }
+}
