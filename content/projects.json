@@ -1,114 +1,128 @@
 [
-    {
-        "slug": "tarja",
-        "title": "Tarja",
-        "summary": "App instalable para apuntar los gastos del día a día y compartirlos en grupos, con modo sin conexión.",
-        "description": [
-            "PWA para apuntar los gastos del día a día. La categoría se sugiere a partir del texto y se puede cambiar, y también se pueden crear categorías propias.",
-            "Funciona sin conexión: cada gasto se guarda primero en el dispositivo y se sube cuando hay red. El resumen, los gráficos y la exportación a JSON o CSV salen de lo que ya hay en el dispositivo.",
-            "Un gasto con tarjeta de crédito cuenta en el mes del cargo, y una compra se puede repartir en pagos mensuales. Hay límites de gasto, global y por categoría, que avisan al llegar al 80 % o al pasarse.",
-            "Los gastos también se comparten en grupos o con amigos, que se añaden con un enlace de invitación. Cada gasto se reparte a partes iguales, por porcentaje o por importe, y el grupo lleva la cuenta de quién debe a quién.",
-            "Una tarja era el palo con muescas con el que se llevaban las cuentas, y el diseño parte de ahí: colores planos, IBM Plex Mono, esquinas rectas y un borde grueso en cada caja. El design system está documentado en Storybook.",
-            "Un Worker de Cloudflare sirve la SPA y la API, hecha con Hono sobre D1. El acceso es solo con Google, así que el enlace en vivo pide iniciar sesión."
-        ],
-        "year": "2026",
-        "role": "Diseño y desarrollo",
-        "stack": [
-            "Vite",
-            "React 19",
-            "TypeScript",
-            "TanStack Router",
-            "TanStack Query",
-            "Hono",
-            "Cloudflare Workers",
-            "D1",
-            "Better Auth",
-            "CSS",
-            "Storybook",
-            "Vitest"
-        ],
-        "cover": "/projects/tarja.webp",
-        "accent": "#d4d4d4",
-        "links": {
-            "repo": "https://github.com/AntonioLBZ/spa-tarja",
-            "live": "https://tarja.albz.app"
-        },
-        "featured": true
-    },
-    {
-        "slug": "anicalendar",
-        "title": "AniCalendar",
-        "summary": "Calendario semanal con los episodios de los animes que estás viendo.",
-        "description": [
-            "SPA que coloca en un calendario semanal el día en que se emite cada episodio de los animes que sigues o tienes pendientes. Se escribe el usuario de AniList, Kitsu o MyAnimeList y no hay registro ni login. La temporada actual y la siguiente se pueden mirar sin usuario.",
-            "Los ajustes se guardan en el navegador: tema claro, oscuro o del sistema, vista en cuadrícula o en lista, filtros de contenido, días vacíos, primer día de la semana y formato de hora. Un modo de edición permite ocultar series del calendario. Está en español, inglés, francés y alemán.",
-            "Las peticiones a MyAnimeList pasan por un proxy en el servidor para que su credencial no llegue al navegador."
-        ],
-        "year": "2026",
-        "role": "Diseño y desarrollo",
-        "stack": ["Next.js 16", "React 19", "TypeScript", "React Aria", "TanStack Query", "next-intl", "CSS", "Vitest"],
-        "cover": "/projects/anicalendar.webp",
-        "accent": "#7c9cff",
-        "links": {
-            "repo": "https://github.com/AntonioLBZ/spa-anicalendar",
-            "live": "https://anicalendar.albz.app/es"
-        },
-        "featured": true
-    },
-    {
-        "slug": "hoardex",
-        "title": "Hoardex",
-        "summary": "Dashboard de tu biblioteca de Steam: horas jugadas, backlog y juegos más jugados.",
-        "description": [
-            "SPA que convierte un perfil de Steam en un dashboard con gráficos animados: juegos por estado de backlog, los más jugados y qué parte de las horas totales suman, y cuántos juegos hay por año de última partida y por horas jugadas.",
-            "La biblioteca es una cuadrícula de portadas con filtros por estado, búsqueda y orden, y todo queda guardado en la URL. Hay una demo con datos ficticios. La interfaz está en español e inglés, con tema claro y oscuro.",
-            "Iniciar sesión con Steam es opcional y solo comparte el SteamID. Con la sesión se pueden crear, editar y borrar categorías, mover cada juego de una a otra arrastrándolo o desde su tarjeta, y activar un historial diario de horas jugadas.",
-            "La API es de Hono y corre en Vercel como una sola función. Las respuestas se cachean en Upstash Redis y las peticiones diarias a Steam tienen un tope para no agotar su cuota. Las cuentas están en Neon Postgres."
-        ],
-        "year": "2026",
-        "role": "Diseño y desarrollo",
-        "stack": [
-            "Vite",
-            "React 19",
-            "TypeScript",
-            "TanStack Router",
-            "TanStack Query",
-            "Recharts",
-            "Motion",
-            "GSAP",
-            "SCSS",
-            "Hono",
-            "Upstash Redis",
-            "Neon Postgres",
-            "Vitest"
-        ],
-        "cover": "/projects/hoardex.webp",
-        "accent": "#2dd4bf",
-        "links": {
-            "repo": "https://github.com/AntonioLBZ/spa-hoardex",
-            "live": "https://hoardex.albz.app"
-        },
-        "featured": true
-    },
-    {
-        "slug": "dev-portfolio",
-        "title": "Dev Portfolio",
-        "summary": "Este portfolio: una web one-page que se recorre con un disco de cristal.",
-        "description": [
-            "Portfolio personal hecho desde cero. Los estilos son SCSS modular sobre tokens CSS propios, sin framework de estilos, y los contenidos salen de archivos JSON.",
-            "El menú es un disco que gira a la izquierda, con las secciones alrededor del borde. Su reflejo apunta a la sección en la que estás, o a la que señalas con el ratón. En el móvil se esconde y entra rodando al abrir el menú.",
-            "El disco y el agua del fondo son dos shaders de WebGL2 que reaccionan al scroll y al ratón, y se pueden parar desde el centro del disco. Sin WebGL2 se ve una versión hecha con degradados CSS, y con prefers-reduced-motion todo queda quieto. El scroll suave es de Lenis y las transiciones entre páginas, de la View Transitions API.",
-            "Se exporta como sitio estático y se sirve desde Cloudflare Workers. La accesibilidad apunta a WCAG 2.2 AA: enlace para saltar al contenido, foco gestionado en los enlaces internos y menú que se maneja con el teclado."
-        ],
-        "year": "2026",
-        "role": "Diseño y desarrollo",
-        "stack": ["Next.js 16", "React 19", "TypeScript", "SCSS", "GSAP", "Lenis", "WebGL", "Cloudflare Workers"],
-        "cover": "/projects/dev-portfolio.webp",
-        "accent": "#8ed8f5",
-        "links": {
-            "repo": "https://github.com/AntonioLBZ/dev-portfolio",
-            "live": "https://albz.app"
-        },
-        "featured": true
-    }
+	{
+		"slug": "tarja",
+		"title": "Tarja",
+		"summary": "App instalable para apuntar los gastos del día a día y compartirlos en grupos, con modo sin conexión.",
+		"description": [
+			"PWA con login social para apuntar los gastos del día a día o gastos compartidos con tu grupo de amigos. Las categorías se sugieren automáticamente, además el usuario puede cambiarlas y crear nuevas. Funciona sin conexión para gastos no compartidos.",
+			"Para los gastos compartidos con grupos o amigos, se pueden tener con usuarios 'Dummy' o con amigos reales añadiendolos mediante un enlace de invitación.",
+			"Un Worker de Cloudflare sirve la SPA, la API hecha con Hono sobre D1, y el Storybook con el sistema de diseño. El acceso es únicamente con login de Google."
+		],
+		"year": "2026",
+		"role": "Diseño y desarrollo",
+		"stack": [
+			"Vite",
+			"React 19",
+			"TypeScript",
+			"TanStack Router",
+			"TanStack Query",
+			"Hono",
+			"Cloudflare Workers",
+			"D1",
+			"Better Auth",
+			"CSS",
+			"Storybook",
+			"Vitest"
+		],
+		"cover": "/projects/tarja.webp",
+		"accent": "#d4d4d4",
+		"links": {
+			"repo": "https://github.com/AntonioLBZ/spa-tarja",
+			"live": "https://tarja.albz.app"
+		},
+		"featured": true
+	},
+	{
+		"slug": "anicalendar",
+		"title": "AniCalendar",
+		"summary": "Calendario semanal con los episodios de los animes que estás viendo.",
+		"description": [
+			"Aplicación web instalable que coloca en un calendario semanal el día en que se emite cada episodio de los animes que sigues o tienes pendientes.",
+			"Funciona a través de un usuario público de AniList, Kitsu o MyAnimeList, por lo que no hay registro ni login. La temporada actual y la siguiente se pueden mirar sin usuario."
+		],
+		"year": "2026",
+		"role": "Diseño y desarrollo",
+		"stack": [
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
+			"React Aria",
+			"TanStack Query",
+			"next-intl",
+			"CSS",
+			"Vitest"
+		],
+		"cover": "/projects/anicalendar.webp",
+		"accent": "#7c9cff",
+		"links": {
+			"repo": "https://github.com/AntonioLBZ/spa-anicalendar",
+			"live": "https://anicalendar.albz.app/es"
+		},
+		"featured": true
+	},
+	{
+		"slug": "hoardex",
+		"title": "Hoardex",
+		"summary": "Dashboard de tu biblioteca de Steam: horas jugadas, backlog y juegos más jugados.",
+		"description": [
+			"SPA que convierte un perfil de Steam en un dashboard con gráficos animados: juegos por estado de backlog, los más jugados y qué parte de las horas totales suman, y cuántos juegos hay por año de última partida y por horas jugadas.",
+			"La biblioteca es una cuadrícula de portadas con filtros por estado, búsqueda y orden, y todo queda guardado en la URL. Hay una demo con datos ficticios.",
+			"Iniciar sesión con Steam es opcional y solo comparte el SteamID. Con la sesión se pueden crear, editar y borrar categorías, mover cada juego de una a otra arrastrándolo o desde su tarjeta, y activar un historial diario de horas jugadas.",
+			"La API está hecha sobre Hono. Las respuestas se cachean en Upstash Redis y las peticiones diarias a Steam tienen un tope para no agotar su cuota."
+		],
+		"year": "2026",
+		"role": "Diseño y desarrollo",
+		"stack": [
+			"Vite",
+			"React 19",
+			"TypeScript",
+			"TanStack Router",
+			"TanStack Query",
+			"Recharts",
+			"Motion",
+			"GSAP",
+			"SCSS",
+			"Hono",
+			"Upstash Redis",
+			"Neon Postgres",
+			"Vitest"
+		],
+		"cover": "/projects/hoardex.webp",
+		"accent": "#2dd4bf",
+		"links": {
+			"repo": "https://github.com/AntonioLBZ/spa-hoardex",
+			"live": "https://hoardex.albz.app"
+		},
+		"featured": true
+	},
+	{
+		"slug": "dev-portfolio",
+		"title": "Dev Portfolio",
+		"summary": "Este portfolio: una web one-page que se recorre con un disco de cristal.",
+		"description": [
+			"Portfolio personal hecho desde cero. Los estilos son SCSS modular sobre tokens CSS propios y los contenidos actualizables desde archivos JSON.",
+			"El disco y el agua del fondo son dos shaders de WebGL2 que reaccionan al scroll y al ratón, y se pueden parar desde el centro del disco. Sin WebGL2 se ve una versión hecha con degradados CSS, y con prefers-reduced-motion todo queda quieto. El scroll suave es de Lenis y las transiciones entre páginas, de la View Transitions API.",
+			"Se exporta como sitio estático y se sirve desde Cloudflare Workers. La accesibilidad apunta a WCAG 2.2 AA: enlace para saltar al contenido, foco gestionado en los enlaces internos y menú que se maneja con el teclado.",
+			"Elegí el disco y el agua como elementos centrales del diseño ya que me encanta la música y siempre viví junto al mar."
+		],
+		"year": "2026",
+		"role": "Diseño y desarrollo",
+		"stack": [
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
+			"SCSS",
+			"GSAP",
+			"Lenis",
+			"WebGL",
+			"Cloudflare Workers"
+		],
+		"cover": "/projects/dev-portfolio.webp",
+		"accent": "#8ed8f5",
+		"links": {
+			"repo": "https://github.com/AntonioLBZ/dev-portfolio",
+			"live": "https://albz.app"
+		},
+		"featured": true
+	}
 ]
